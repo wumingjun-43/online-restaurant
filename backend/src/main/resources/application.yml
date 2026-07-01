@@ -1,0 +1,168 @@
+# =====================================================
+# 在线餐饮店铺平台 - 应用主配置文件
+# =====================================================
+
+# 服务器配置
+server:
+  port: 8080                              # 后端服务端口号
+  servlet:
+    context-path: /api                    # 所有接口的统一前缀路径
+  tomcat:
+    uri-encoding: UTF-8                   # URI 编码防止中文乱码
+    threads:
+      max: 200                            # 最大工作线程数
+      min-idle: 20                        # 最小空闲线程数
+
+# =====================================================
+# Spring 通用配置
+# =====================================================
+spring:
+  application:
+    name: online-restaurant               # 应用名称（用于服务注册中心）
+
+  # --- 文件上传配置 ---
+  servlet:
+    multipart:
+      max-file-size: 10MB                 # 单个文件最大大小（菜品图片上传）
+      max-request-size: 50MB              # 单次请求最大大小
+
+  # --- 数据源配置（Druid 连接池 + MySQL 8.0） ---
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource    # 指定 Druid 连接池
+    driver-class-name: com.mysql.cj.jdbc.Driver     # MySQL 8.x 驱动类名
+    url: jdbc:mysql://localhost:3306/online_restaurant?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root                          # 数据库用户名（根据实际环境修改）
+    password: 123456                        # 数据库密码（根据实际环境修改）
+    druid:
+      initial-size: 5                       # 初始连接数
+      min-idle: 5                           # 最小空闲连接数
+      max-active: 20                        # 最大活跃连接数
+      max-wait: 60000                       # 获取连接的最大等待时间（毫秒）
+      time-between-eviction-runs-millis: 60000    # 检测间隔（毫秒）
+      min-evictable-idle-time-millis: 300000        # 连接最小生存时间（毫秒）
+      validation-query: SELECT 1            # 连接有效性检测 SQL
+      test-while-idle: true                 # 空闲时是否检测连接有效性
+      test-on-borrow: false                 # 借出时不检测（提升性能）
+      test-on-return: false                 # 归还时不检测
+      pool-prepared-statements: true        # 开启 PSCache
+      max-pool-prepared-statement-per-connection-size: 20
+      # Druid 监控配置（可查看 SQL 执行情况）
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        reset-enable: false
+        login-username: admin
+        login-password: admin123
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+
+  # --- Redis 配置（缓存 + 会话管理） ---
+  # Redis 未安装时应用会自动跳过，部分缓存功能不可用
+  data:
+    redis:
+      host: localhost                       # Redis 服务器地址
+      port: 6379                            # Redis 端口号
+      password:                             # Redis 密码（如有）
+      database: 0                           # 使用的数据库编号
+      timeout: 10000ms                      # 连接超时时间
+      lettuce:
+        pool:
+          max-active: 200                   # 连接池最大连接数
+          max-idle: 20                      # 连接池最大空闲连接
+          min-idle: 5                       # 连接池最小空闲连接
+          max-wait: 10000ms                 # 连接池最大等待时间
+
+  # --- Jackson JSON 序列化配置 ---
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss        # 日期格式化输出
+    time-zone: Asia/Shanghai                # 时区设置为东八区
+    default-property-inclusion: non_null    # 序列化时忽略 null 字段
+
+# =====================================================
+# MyBatis-Plus 配置
+# =====================================================
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml     # Mapper XML 文件扫描路径
+  type-aliases-package: com.restaurant.model.entity   # 实体类包扫描路径
+  global-config:
+    db-config:
+      id-type: assign_id                          # ID 自增策略（雪花算法）
+      logic-delete-field: deleted                 # 逻辑删除字段名
+      logic-delete-value: 1                       # 逻辑删除值（已删除）
+      logic-not-delete-value: 0                   # 逻辑未删除值
+    banner: false                                   # 关闭 MyBatis-Plus 启动横幅
+  configuration:
+    map-underscore-to-camel-case: true              # 驼峰命名自动转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 控制台打印 SQL 日志
+
+mybatis:
+  table:
+    auto: update
+  model:
+    pack: com.restaurant.model.entity
+  database:
+    type: mysql
+# =====================================================
+# JWT 配置
+# =====================================================
+jwt:
+  secret: OnlineRestaurantPlatformSecretKey2026AbCdEfGhIjKlMnOpQrStUvWxYz    # JWT 签名密钥（生产环境需替换为强密钥）
+  expiration: 86400000                              # Token 有效期（毫秒），默认 24 小时
+  header: Authorization                           # Token 传递的请求头名称
+  prefix: "Bearer "                               # Token 前缀
+
+# =====================================================
+# Knife4j API 文档配置
+# =====================================================
+knife4j:
+  enable: true                                    # 启用 Knife4j
+  setting:
+    language: zh-CN                               # 文档语言设置为中文
+    swagger-model-name: 在线餐饮店铺平台实体类      # Swagger 模型名称
+  basic:
+    enable: false                                 # 是否开启文档访问基础认证
+    username: admin
+    password: admin123
+
+# =====================================================
+# 文件上传配置
+# =====================================================
+file:
+  upload:
+    path: /data/uploads                           # 文件存储路径（Linux）或 D:/uploads（Windows）
+    access-url: http://localhost:8080/upload      # 文件访问 URL 前缀
+
+# =====================================================
+# 物流/地图配置（高德地图）
+# =====================================================
+amap:
+  key: your_amap_api_key                          # 高德地图 API Key（需替换为真实 Key）
+
+# =====================================================
+# 支付配置（微信支付 + 支付宝）
+# =====================================================
+payment:
+  wechat:
+    app-id:                                       # 微信 AppID
+    mch-id:                                       # 商户号
+    api-key:                                      # API 密钥
+    cert-path:                                    # 证书路径
+    notify-url: http://your-domain/api/payment/wechat/notify  # 支付回调地址
+  alipay:
+    app-id:                                       # 支付宝 AppID
+    private-key:                                  # 应用私钥
+    alipay-public-key:                            # 支付宝公钥
+    notify-url: http://your-domain/api/payment/alipay/notify   # 支付回调地址
+
+# =====================================================
+# 日志配置
+# =====================================================
+logging:
+  level:
+    root: INFO                                    # 根日志级别
+    com.restaurant: DEBUG                         # 本项目日志级别（开发环境用 DEBUG）
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"

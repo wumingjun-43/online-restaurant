@@ -1,0 +1,31 @@
+/**
+ * 全局样式变量
+ * 统一管理 Element Plus 主题色和常用样式变量
+ */
+$primary-color: #409EFF;
+$success-color: #67C23A;
+$warning-color: #E6A23C;
+$danger-color: #F56C6C;
+$info-color: #909399;
+
+// Element Plus 主题色覆盖
+:root {
+  --el-color-primary: $primary-color;
+}
+
+// 通用工具类
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}

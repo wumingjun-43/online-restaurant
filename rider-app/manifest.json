@@ -1,0 +1,20 @@
+{
+  "description": "在线餐饮店铺平台 - 骑手端",
+  "appid": "",
+  "duidtainfo": {},
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "app",
+  "libVersion": "3.3.4",
+  "condition": {}
+}

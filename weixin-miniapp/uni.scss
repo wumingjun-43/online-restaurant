@@ -1,0 +1,39 @@
+/* uni.scss - 全局样式变量（H5 版本使用 px） */
+$primary-color: #1A56DB;
+$primary-light: #4A7AF2;
+$primary-dark: #0F3D9E;
+$accent-color: #FF6B35;
+$success-color: #28A745;
+$warning-color: #FFC107;
+$danger-color: #DC3545;
+$info-color: #17A2B8;
+
+$bg-color: #F5F5F5;
+$bg-white: #FFFFFF;
+$text-primary: #333333;
+$text-secondary: #666666;
+$text-placeholder: #999999;
+$text-disabled: #CCCCCC;
+$border-color: #EEEEEE;
+$border-light: #F0F0F0;
+
+$font-size-xs: 11px;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 22px;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-round: 20px;
+
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+$shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);

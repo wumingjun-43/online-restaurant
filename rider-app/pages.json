@@ -1,0 +1,64 @@
+{
+  "easycom": {
+    "autoscan": true
+  },
+  "pages": [
+    {
+      "path": "pages/home/home",
+      "style": { "navigationBarTitleText": "骑手端" }
+    },
+    {
+      "path": "pages/ongoing-orders/ongoing-orders",
+      "style": { "navigationBarTitleText": "配送中" }
+    },
+    {
+      "path": "pages/income/income",
+      "style": { "navigationBarTitleText": "收入" }
+    },
+    {
+      "path": "pages/login/login",
+      "style": { "navigationBarTitleText": "骑手登录" }
+    },
+    {
+      "path": "pages/register/register",
+      "style": { "navigationBarTitleText": "骑手注册" }
+    },
+    {
+      "path": "pages/order-detail/order-detail",
+      "style": { "navigationBarTitleText": "配送详情" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "骑手端",
+    "navigationBarBackgroundColor": "#FF6B35",
+    "backgroundColor": "#F5F5F5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B35",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "static/tab-home.png",
+        "selectedIconPath": "static/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/ongoing-orders/ongoing-orders",
+        "text": "配送",
+        "iconPath": "static/tab-delivery.png",
+        "selectedIconPath": "static/tab-delivery-active.png"
+      },
+      {
+        "pagePath": "pages/income/income",
+        "text": "收入",
+        "iconPath": "static/tab-income.png",
+        "selectedIconPath": "static/tab-income-active.png"
+      }
+    ]
+  }
+}
